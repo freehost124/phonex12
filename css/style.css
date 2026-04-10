@@ -1,0 +1,694 @@
+/* ១. កំណត់ Fonts និងការរៀបចំទូទៅ */
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;700&display=swap');
+
+:root {
+    --primary-color: #ff8c00;
+    --dark-color: #1a1a1a;
+    --light-bg: #f5f6fa;
+    --white: #ffffff;
+    --glass: rgba(255, 255, 255, 0.8);
+    --shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Kantumruy Pro', sans-serif;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+/* ២. រចនាប័ទ្ម Navbar (Glassmorphism) */
+.glass-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--dark-color);
+}
+
+.logo span { color: var(--primary-color); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark-color);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-color);
+}
+
+.nav-icons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.cart-btn {
+    position: relative;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: var(--primary-color);
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+/* ៣. Hero Section */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding-top: 80px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero-content span { color: var(--primary-color); }
+
+.hero-btns {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary { background: var(--primary-color); color: white; }
+.btn-secondary { background: white; color: var(--dark-color); }
+.btn-primary:hover { transform: scale(1.05); }
+
+/* ៤. Categories Section */
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 50px 8%;
+    background: white;
+}
+
+.cat-item {
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cat-item i {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.cat-item:hover { color: var(--primary-color); transform: translateY(-5px); }
+
+/* ៥. Product Grid */
+
+.container {
+    padding: 50px 8%;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card:hover { transform: translateY(-10px); }
+
+.product-img img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.sale-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #ff4757;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+}
+
+.price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 10px 0;
+}
+
+.old-price {
+    font-size: 0.9rem;
+    color: #aaa;
+    text-decoration: line-through;
+}
+
+.add-to-cart {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: var(--dark-color);
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-to-cart:hover { background: var(--primary-color); }
+
+/* ៦. Footer */
+.cool-footer {
+    background: var(--dark-color);
+    color: white;
+    padding: 60px 8% 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 40px;
+}
+/* រៀបចំឱ្យប៊ូតុងទាំងពីរនៅជួរដេកតែមួយ */
+.card-action-btns {
+    display: flex;
+    gap: 10px; /* គម្លាតរវាងប៊ូតុងទាំងពីរ */
+    margin-top: 15px;
+    padding: 0 5px;
+}
+
+/* ប៊ូតុងរូបកន្ត្រកតូច (ខាងឆ្វេង) */
+.btn-cart-small {
+    width: 45px;
+    height: 40px;
+    background-color: #f1f1f1; /* ពណ៌ប្រផេះខ្ចី */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.btn-cart-small:hover {
+    background-color: #ff8c00;
+    transform: scale(1.05);
+      background: var(--primary-color); color: white; 
+}
+
+/* ប៊ូតុង "មើលលម្អិត" (ប៊ូតុងវែងពណ៌ខ្មៅ) */
+.btn-view-detail {
+    flex: 1; /* ឱ្យវាទាញយកលំហដែលនៅសល់ (ឱ្យវែង) */
+    height: 40px;
+    background-color: #1a1a1a; /* ពណ៌ខ្មៅ */
+    color: #ffffff; /* អក្សរពណ៌ស */
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-family: 'Kantumruy Pro', sans-serif;
+}
+
+.btn-view-detail:hover {
+    background-color: #333; /* ប្ដូរពណ៌បន្តិចពេល Hover */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* បន្ថែមការរចនាអក្សរតម្លៃឱ្យដូចរូបភាព */
+.price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #ff8c00; /* ពណ៌ទឹកក្រូច */
+    margin: 10px 0;
+}
+
+.footer-box h4 { margin-bottom: 20px; color: var(--primary-color); }
+.footer-box ul { list-style: none; }
+.footer-box ul li { margin-bottom: 10px; }
+.footer-box a { color: #ccc; text-decoration: none; }
+
+.social-links { display: flex; gap: 20px; font-size: 1.5rem; margin-top: 10px; }
+.footer-box .logo{
+    color: white;
+}
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    font-size: 0.9rem;
+    color: #777;
+}
+/* Sidebar & Filter Styling */
+.filter-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+
+.filter-group {
+    margin-bottom: 30px;
+}
+
+.filter-group h4 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: var(--dark-color);
+    position: relative;
+    padding-left: 10px;
+}
+
+.filter-group h4::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 15px;
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+.custom-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.custom-checkbox:hover { color: var(--primary-color); }
+
+/* Card Buttons Styling */
+.card-btns {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-cart {
+    background: #f0f0f0;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-cart:hover { background: var(--primary-color); color: white; }
+
+.btn-view {
+    flex: 1;
+    background: var(--dark-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-view:hover { background: #333; }
+
+/* Badge New */
+.badge-new {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #2ecc71;
+    color: white;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+/* Navbar Search */
+.search-box-nav {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    padding: 2px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    margin-right: 15px;
+    transition: 0.3s ease;
+}
+
+.search-box-nav input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    width: 80px; /* ខ្លីដំបូង */
+    padding: 5px;
+    transition: 0.4s ease;
+}
+
+.search-box-nav input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ពេលចុចលើ Input វានឹងរីកវែង */
+.search-box-nav:focus-within {
+    background: white;
+    width: 220px;
+}
+
+.search-box-nav:focus-within input {
+    width: 100%;
+    color: #333;
+}
+
+.search-box-nav:focus-within .icon-btn {
+    color: #333;
+}
+
+.page-title-section {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1500&q=80');
+    background-size: cover;
+    background-position: center;
+    padding: 80px 0 60px;
+    text-align: center;
+    color: white;
+}
+
+.page-title-section h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.page-title-section h1 span {
+    color: #ff3d00; /* ឬពណ៌ Primary របស់អ្នក */
+}
+
+.accessory-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.product-img {
+    width: 100%;
+    height: 220px; /* កំណត់កម្ពស់ប្រអប់រូបភាព */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.product-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* ការពារកុំឱ្យរូបភាពរីកធំខូចទ្រង់ទ្រាយ */
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-img img {
+    transform: scale(1.1); /* ចលនារីកបន្តិចពេលដាក់ Mouse លើ */
+}
+.product-img img {
+    width: 100%;
+    height: 250px; /* កំណត់កម្ពស់ */
+    object-fit: contain; /* ប្រើ contain ដើម្បីឱ្យឃើញរូបភាពទាំងមូលមិនដាច់ */
+    background-color: #f9f9f9; /* បន្ថែមពណ៌ផ្ទៃក្រោយបន្តិច */
+    display: block;
+}
+.btn-filter {
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Kantumruy Pro', sans-serif;
+}
+
+.btn-filter.active, .btn-filter:hover {
+    background: #ff3d00;
+    color: white;
+    border-color: #ff3d00;
+}
+
+.breadcrumb {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.breadcrumb a {
+    color: white;
+    text-decoration: none;
+}
+
+.breadcrumb i {
+    font-size: 0.7rem;
+    margin: 0 10px;
+}
+/* Sidebar Search */
+.sidebar-search-box {
+    background: #f1f1f1;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 5px 10px;
+}
+
+.sidebar-search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 8px 0;
+}
+
+/* Pagination Styling */
+.pagination {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.p-btn {
+    width: 45px;
+    height: 45px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+/* --- Modern Expanding Search --- */
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.05); /* ពណ៌ស្រាលៗ */
+    border-radius: 30px;
+    padding: 5px 10px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+    overflow: hidden;
+    width: 45px; /* ទំហំតូចដំបូង */
+}
+
+.search-input {
+    width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.9rem;
+    padding: 0;
+    transition: all 0.4s ease;
+    font-family: 'Kantumruy Pro', sans-serif;
+}
+
+.search-trigger {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--dark-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 25px;
+}
+
+/* ចលនារីកវែងពេល Hover ឬ Focus */
+.search-wrapper:hover,
+.search-wrapper:focus-within {
+    width: 250px; /* រីកវែងដល់ ២៥០ភិចសែល */
+    background: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    padding: 5px 15px;
+}
+/* Sidebar Style */
+.cart-sidebar {
+    position: fixed; top: 0; right: -400px; /* លាក់ទៅខាងស្តាំ */
+    width: 400px; height: 100%;
+    background: white; z-index: 2000;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    transition: 0.4s ease;
+    display: flex; flex-direction: column;
+}
+
+/* បង្ហាញ Sidebar មកវិញ */
+.cart-sidebar.open { right: 0; }
+
+.cart-header {
+    padding: 20px; border-bottom: 1px solid #eee;
+    display: flex; justify-content: space-between; align-items: center;
+}
+
+.close-cart { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+.cart-body { flex: 1; padding: 20px; overflow-y: auto; }
+
+.cart-item {
+    display: flex; align-items: center; gap: 15px; margin-bottom: 20px;
+    padding-bottom: 15px; border-bottom: 1px solid #f9f9f9;
+}
+
+.cart-item img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; }
+
+.item-details h4 { font-size: 0.9rem; margin-bottom: 5px; }
+
+.quantity-control { display: flex; align-items: center; gap: 10px; margin-top: 5px; }
+
+.quantity-control button { width: 25px; height: 25px; border: 1px solid #ddd; background: white; cursor: pointer; }
+
+.cart-footer { padding: 20px; border-top: 1px solid #eee; }
+
+.total { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem; margin-bottom: 15px; }
+
+.checkout-btn {
+    width: 100%; padding: 15px; background: #ff8c00; color: white;
+    border: none; border-radius: 8px; font-weight: bold; cursor: pointer;
+}
+
+/* Overlay Background */
+.overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); z-index: 1500;
+    display: none;
+}
+
+.overlay.active { display: block; }
+
+@media (max-width: 450px) { .cart-sidebar { width: 100%; right: -100%; } }
+.search-wrapper:hover .search-input,
+.search-wrapper:focus-within .search-input {
+    width: 100%;
+    margin-right: 10px;
+}
+
+/* កែសម្រួល icons ផ្សេងទៀតឱ្យមានតុល្យភាព */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.p-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.p-btn:hover:not(.active) {
+    background: #f8f8f8;
+    border-color: var(--primary-color);
+}
+
+.w-100 { width: 100%; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links { display: none; } /* លាក់ Menu នៅលើទូរស័ព្ទ */
+    .hero-content h1 { font-size: 2rem; }
+}
